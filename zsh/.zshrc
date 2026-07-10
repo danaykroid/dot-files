@@ -8,6 +8,12 @@ fi
 plugins=(git vi-mode)
 VI_MODE_SET_CURSOR=false
 
+_fix_cursor() {
+   echo -ne '\e[3 q'
+}
+
+precmd_functions+=(_fix_cursor)
+
 #ZSH config 
 export ZSH="$HOME/.oh-my-zsh"
 ZSH_THEME="powerlevel10k/powerlevel10k"
