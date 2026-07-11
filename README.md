@@ -18,4 +18,6 @@
 
 **Launcher**: Rofi
 
+**File Manager**: yazi
+
 **Wallpaper**: https://wallhaven.cc/w/7j3xm3
