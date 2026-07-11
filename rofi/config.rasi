@@ -1,0 +1,107 @@
+/* Configuration block (optional) */
+configuration {
+    modi: "drun,window";
+    icon-theme: "Oranchelo";
+    show-icons: true;
+    drun-display-format: "{icon} {name}";
+    location: 0;
+    yoffset: 0;
+    xoffset: 0;
+    fake-transparency: false;
+    hide-scrollbar: true;
+    display-drun: "";
+    display-run: "";
+    display-window: "";
+    kb-row-up: "Up,k";
+    kb-row-down: "Down,j";
+    scroll-method: 1;
+}
+
+/* Global variable definitions (like CSS :root) */
+* {
+    bg-color:            #191a19;
+    bg-selected:         #FEFEFE;
+    text-color:          #FEFEFE;
+    text-selected:       #000000;
+    border-color:        #FEFEFE;
+    
+    font: "IBM Plex Mono 12";
+     //font: "FiraCode Nerd Font 12";
+}
+
+/* The main Rofi window */
+window {
+    width:            400px;
+    background-color: @bg-color;
+    border:           1px;
+    border-color:     @border-color;
+    border-radius:    12px;
+    padding:          20px;
+}
+
+/* The wrapper around the input bar and list */
+mainbox {
+    background-color: @bg-color;
+    children: [ inputbar, listview ];
+    spacing: 15px;
+}
+
+/* The search bar box */
+inputbar {
+    background-color: @bg-color;
+    children: [ entry ];
+}
+
+/* The actual text entry field */
+entry {
+    background-color: @bg-color;
+    text-color:       @text-color;
+    padding:          10px;
+    border-radius:    6px;
+    placeholder:      "Search...";
+    placeholder-color: #a6adc8;
+}
+
+/* The container holding the list of apps/items */
+listview {
+    background-color: @bg-color;
+    lines:            8;
+    columns:          1;
+    fixed-height:     true;
+    border:           0px;
+    scrollbar:        false;
+}
+
+/* Individual rows in the list */
+element {
+    background-color: #FEFEFE;
+    text-color:       @text-color;
+    padding:          8px;
+    border-radius:    6px;
+    spacing:          10px;
+}
+
+element normal.normal, element alternate.normal {
+    background-color: @bg-color;
+    text-color:       @text-color;
+}
+
+/* The row that is currently selected/hovered */
+element selected.normal {
+    background-color: @bg-selected;
+    text-color:       @text-selected;
+}
+
+/* Text inside the rows */
+element-text {
+    highlight: none;
+    background-color: transparent;
+    text-color:       inherit;
+    vertical-align:   0.5;
+}
+
+/* Icons inside the rows */
+element-icon {
+    background-color: transparent;
+    size:             18px;
+}
