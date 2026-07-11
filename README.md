@@ -23,6 +23,7 @@
 **Wallpaper**: https://wallhaven.cc/w/7j3xm3
 
 ![home](opt/home.png)
-![home](opt/neovim.png)
-![home](opt/rofi.png)
-![home](opt/yazi.png)
+![neovim](opt/neovim.png)
+![rofi](opt/rofi.png)
+![yazi](opt/yazi.png)
+![fastfetch](opt/fastfetch.png)
