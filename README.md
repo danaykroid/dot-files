@@ -1,6 +1,6 @@
 ### <ins>My linux setup config</ins>
 
-**OS**: Fedora
+**OS**: Fedora 44
 
 **Terminal:** Ghostty
 
@@ -14,14 +14,8 @@
 
 **WM**: Sway
 
-**Shell**: Zsh
-
-**Term**: Kitty
-
 **Bar**: Waybar
 
 **Launcher**: Rofi
 
-**Wallpaper**: this wallpaper themed to gruvbox using a tool I made
-
-Other: Exa, Neovim, Htop, qutebrowser with modified waterfall theme and tabliss new tab
+**Wallpaper**: https://wallhaven.cc/w/7j3xm3
