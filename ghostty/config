@@ -1,7 +1,0 @@
-shell-integration-features = no-cursor
-cursor-style = underline
-theme = Black Metal 
-window-decoration = false
-font-family = "IBM Plex Mono"
-font-size = 14
-font-thicken = true

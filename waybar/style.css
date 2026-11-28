@@ -1,16 +1,16 @@
 * {
   border: none;
   border-radius: 0;
-  font-family: RobotoMono Nerd Font;
-  font-size: 12px;
+  font-family: "IBM Plex Mono", "BlexMono Nerd Font", monospace;
+  font-size: 14px;
+  color: #d3c6aa;
   font-weight: 500;
 }
 
 window#waybar {
-  background-color: #191a19; 
-  color: #FEFEFE;
-  border: 1px solid white;
-  border-radius: 7px;
+  background-color: #272e33;
+  color: #d3c6aa;
+  border-radius: 0px;
 }
 
 window#waybar.hidden {
@@ -18,67 +18,66 @@ window#waybar.hidden {
 }
 
 #workspaces button {
-  padding: 0 5px;
-  color: #FEFEFE; 
-  border-radius: 5px;
+  all: unset;
+  padding: 0 8px;
+  color: #859289;
+  background-color: transparent;
+}
+
+#workspaces button label {
+  color: #859289;
 }
 
 #workspaces button.focused {
-  background-color: #FEFEFE;
-  color: #282828;
+  background-color: #374145;
+  border-bottom: 2px solid #a7c080;
+}
+
+#workspaces button.focused label {
+  color: #a7c080;
+  font-weight: 700;
 }
 
 #workspaces button.urgent {
-  background-color: #CC241D;
+  background-color: #e67e80;
 }
 
-widget > * {
-  margin-top: 4px;
-  margin-bottom: 4px;
+#workspaces button.urgent label {
+  color: #272e33;
+  font-weight: 700;
 }
 
-.modules-left > widget > * {
-  margin-left: 8px;
-  margin-right: 12px;
-}
-
-.modules-left > widget:first-child > * {
-  margin-left: 6px;
-}
-
-.modules-left > widget:last-child > * {
-  margin-right: 18px;
-}
-
-.modules-right > widget > * {
-  padding: 0 8px;
+.modules-right>widget>* {
+  padding: 0 10px;
   margin-left: 0;
   margin-right: 0;
-  color: #282828;
-  background-color: #FEFEFE;
-}
-
-.modules-right > widget:first-child > * {
-  border-radius: 5px 0 0 5px;
-}
-
-.modules-right > widget:last-child > * {
-  border-radius: 0 5px 5px 0;
-  margin-right: 6px;
+  color: #9da9a0;
+  background-color: #272e33;
 }
 
 #clock {
   font-size: 14px;
+  color: #d3c6aa;
+}
+
+#network {
+  background-color: #272e33;
+  color: #83c092;
+}
+
+#bluetooth {
+  background-color: #272e33;
+  color: #7fbbb3;
 }
 
 #mode {
   background: transparent;
-  color: #FB4934;
+  color: #dbbc7f;
 }
 
 @keyframes blink {
   to {
-    color: #FEFEFE;
+    color: #e67e80;
   }
 }
 
@@ -91,14 +90,15 @@ widget > * {
 }
 
 label:focus {
-  background-color: #282828;
+  background-color: #374145;
 }
 
 tooltip {
   border-radius: 5px;
-  background: #504945;
+  background: #374145;
+  border: 1px solid #4f5b58;
 }
 
 tooltip label {
-  color: #FEFEFE;
+  color: #d3c6aa;
 }

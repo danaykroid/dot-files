@@ -9,6 +9,13 @@ set $right l
 #swaymsg output eDP-1 toggle
 
 #terminal
+input "12538:5184:INSTANT_USB_GAMING_MOUSE" {
+    pointer_accel -0.6
+}
+
+### Screenshots 
+bindsym Control+Shift+s exec sh -c 'grim -g "$(slurp)" ~/Pictures/Screenshots/ss-$(date +%Y%m%d-%H%M%S).png'
+
 input "type:keyboard" {
     repeat_rate 50
     repeat_delay 300
@@ -16,27 +23,31 @@ input "type:keyboard" {
 
 set $term ghostty
 
+#screen off time 
+exec swayidle -w \
+    before-sleep 'swaylock -f -c 000000'
+
 #app launcher
 set $rofi_cmd rofi \
         -terminal '$term'
 
-set $menu $rofi_cmd -show combi -combi-modes drun#run -modes combi
+set $menu $rofi_cmd -show drun #run -modes combi
+set $menu ~/.local/bin/dmenu-run
 
 ### Wallpaper
-output * bg /home/killua/Pictures/eyes.png fill
+output * bg /home/harshitkumar/Pictures/minecraft.png fill
 
 # Example configuration:
-    corner_radius 8
     default_orientation auto
     #Lock screen 
-    bindsym Control+$mod+l exec swaylock -c 000000
+    bindsym Ctrl+$mod+l exec swaylock -i /home/harshitkumar/Pictures/minecraft.png
     # Start a terminal
     bindsym $mod+Return exec $term
 
     bindsym Mod1+Tab focus next window
 
     # Kill focused window
-    bindsym $mod+Shift+q kill
+    bindsym Control+q kill
 
     # Start your launcher
     bindsym Control+space exec $menu
@@ -49,10 +60,10 @@ output * bg /home/killua/Pictures/eyes.png fill
 
     # Exit sway (logs you out of your Wayland session)
     bindsym $mod+Shift+e exec swaynag -t warning -m 'You pressed the exit shortcut. Do you really want to exit sway? This will end your Wayland session.' -B 'Yes, exit sway' 'swaymsg exit'
- 
+
 # Moving around:
-    gaps inner 5
-    gaps outer 5
+    gaps inner 0
+    gaps outer 0
     # Move your focus around
     bindsym $mod+$left focus left
     bindsym $mod+$down focus down
@@ -87,6 +98,7 @@ output * bg /home/killua/Pictures/eyes.png fill
     bindsym $mod+8 workspace number 8
     bindsym $mod+9 workspace number 9
     bindsym $mod+0 workspace number 10
+
     # Move focused container to workspace
     bindsym $mod+Shift+1 move container to workspace number 1
     bindsym $mod+Shift+2 move container to workspace number 2
@@ -109,11 +121,11 @@ output * bg /home/killua/Pictures/eyes.png fill
     bindsym $mod+e layout toggle split
 
     # Make the current focus fullscreen
-   # bindsym $mod+f floating toggle; tiling toggle 
+    bindsym $mod+f fullscreen toggle; tiling toggle 
     # Maximize window while keeping the top bar visible
 
     # Toggle the current focus between tiling and floating mode
-    bindsym $mod+Shift+space floating toggle
+    #bindsym $mod+Shift+space floating toggle
 
     # Swap focus between the tiling area and the floating area
     bindsym $mod+space focus mode_toggle
@@ -149,10 +161,17 @@ include '$(/usr/libexec/sway/layered-include "/usr/share/sway/config.d/*.conf" "
 
 #removing borders
 # Format: client.focused <border> <bg> <text> <indicator> <child_border>
-hide_edge_borders smart
+#hide_edge_borders smart
 default_border pixel 1
 #for_window [title="^.*"] border none
-client.focused          #ffffff #00000000 #ffffff #00000000 #ffffff
-client.focused_inactive #00000000 #00000000 #ffffff #00000000 #00000000
-client.unfocused        #00000000 #00000000 #ffffff #00000000 #00000000
+# client.focused          #010203 #00000000 #010203 #00000000 #010203
+# client.focused_inactive #00000000 #00000000 #ffffff #00000000 #00000000
+# client.unfocused        #00000000 #00000000 #ffffff #00000000 #00000000
+#
+client.focused          #000000 #000000 #ffffff #000000 #000000
+client.focused_inactive #000000 #000000 #ffffff #000000 #000000
+client.unfocused        #000000 #000000 #ffffff #000000 #000000
+client.urgent           #000000 #000000 #ffffff #000000 #000000
+client.placeholder      #000000 #000000 #ffffff #000000 #000000
 
+include touchpad

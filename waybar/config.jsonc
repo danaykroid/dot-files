@@ -1,22 +1,18 @@
 {
-    "height": 32,
+    "height": 28,
     "spacing": 4,
     "modules-left": [
-        "sway/workspaces",
-        "sway/mode",
-        "sway/scratchpad"
+        "sway/workspaces"
     ],
     "modules-center": [
-        "clock"
     ],
     "modules-right": [
-        "idle_inhibitor",
-        "pulseaudio",
-        "network",
-        "power-profiles-daemon",
         "cpu",
+        "memory",
         "battery",
-        "tray"
+        "network",
+        "bluetooth",
+        "clock"
     ],
     "keyboard-state": {
         "numlock": true,
@@ -74,9 +70,9 @@
         "spacing": 10
     },
     "clock": {
-        // "timezone": "America/New_York",
-	"interval": 1,
-	"format": "{:%H:%M:%S}",
+        "timezone": "Asia/Kolkata",
+        "interval": 1,
+        "format": "{:%A, %b %d %I:%M %p}",
         "tooltip-format": "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>",
         "format-alt": "{:%Y-%m-%d}"
     },
@@ -103,10 +99,9 @@
         },
         "format": "{capacity}% {icon}",
         "format-full": "{capacity}% {icon}",
-        "format-charging": "{capacity}% ",
+        "format-charging": "{capacity}% ",
         "format-plugged": "{capacity}% ",
         "format-alt": "{time} {icon}",
-        // "format-good": "", // An empty format will hide the module
         "format-icons": ["", "", "", "", ""]
     },
     "battery#bat2": {
@@ -125,9 +120,9 @@
     },
     "network": {
         "format-wifi": "{essid} ({signalStrength}%) ",
-        "format-ethernet": "{ipaddr}/{cidr} ",
-        "tooltip-format": "{ifname} via {gwaddr} ",
-        "format-linked": "{ifname} (No IP) ",
+        "format-ethernet": "{ipaddr}/{cidr} ",
+        "tooltip-format": "{ifname} via {gwaddr} ",
+        "format-linked": "{ifname} (No IP) ",
         "format-disconnected": "Disconnected ⚠",
         "format-alt": "{ifname}: {ipaddr}/{cidr}"
     },
@@ -148,6 +143,25 @@
             "default": ["", "", ""]
         },
         "on-click": "pavucontrol"
+    },
+    "mpris": {
+        "format": "{player_icon} {title} - {artist}",
+        "format-paused": "{status_icon} <i>{title} - {artist}</i>",
+        "max-length": 50,
+        "player-icons": {
+            "default": "",
+            "spotify": "",
+            "firefox": "",
+            "vlc": "󰕼"
+        },
+        "status-icons": {
+            "paused": "",
+            "playing": ""
+        },
+        "interval": 1,
+        "on-click": "playerctl play-pause",
+        "tooltip-format": "Player: {player}\n Album: {album}\nPosition: {position}{length}",
+        "tooltip-format-paused": "Player: {player} (Paused)\n Album: {album}"
     },
     "custom/media": {
         "format": "{icon} {text}",

@@ -32,6 +32,17 @@ vim.api.nvim_set_keymap("i", "{", "{}<Left>", { noremap = true })
 vim.api.nvim_set_keymap("i", '"', '""<Left>', { noremap = true })
 vim.api.nvim_set_keymap("i", "'", "''<Left>", { noremap = true })
 --
+-- window swaps
+-- let g:windowswap_map_keys = 0
+-- nnoremap <silent> <leader>yw :call WindowSwap#MarkWindowSwap()<CR>
+-- nnoremap <silent> <leader>pw :call WindowSwap#DoWindowSwap()<CR>
+-- nnoremap <silent> <leader>ww :call WindowSwap#EasyWindowSwap()<CR>
+--
+-- Resize windows smoothly using Alt + Arrow keys
+vim.keymap.set("n", "<M-Up>", "<cmd>resize +2<CR>", { desc = "Increase window height" })
+vim.keymap.set("n", "<M-Down>", "<cmd>resize -2<CR>", { desc = "Decrease window height" })
+vim.keymap.set("n", "<M-Left>", "<cmd>vertical resize -2<CR>", { desc = "Decrease window width" })
+vim.keymap.set("n", "<M-Right>", "<cmd>vertical resize +2<CR>", { desc = "Increase window width" })
 
 vim.keymap.set("n", "<leader>r", function()
 	vim.cmd("write")

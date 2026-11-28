@@ -1,0 +1,2 @@
+#!/usr/bin/env bash
+exec j4-dmenu-desktop --dmenu="/usr/local/bin/dmenu -i -l 10 -c"
