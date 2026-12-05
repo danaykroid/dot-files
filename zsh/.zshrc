@@ -19,6 +19,12 @@ fi
 plugins=(git vi-mode)
 VI_MODE_SET_CURSOR=false
 
+# _fix_cursor() {
+#    echo -ne '\e[3 q'
+# }
+#
+# precmd_functions+=(_fix_cursor)
+
 #ZSH config 
 export ZSH="$HOME/.oh-my-zsh"
 ZSH_THEME="powerlevel10k/powerlevel10k"
@@ -45,7 +51,6 @@ alias gs='git status'
 
 #Docker 
 alias ld='lazydocker'
-alias focker='docker'
 
 
 # To customize prompt, run `p10k configure` or edit ~/.p10k.zsh.
@@ -62,6 +67,7 @@ typeset -g POWERLEVEL9K_INSTANT_PROMPT=quiet
 . "$HOME/.local/bin/env"
 
 # opencode
-export PATH= $HOME/.opencode/bin:$PATH
+export PATH=$HOME/.opencode/bin:$PATH
 export PATH="/usr/local/go/bin:$PATH"
 #export DOCKER_HOST="unix://$XDG_RUNTIME_DIR/podman/podman.sock"
+#

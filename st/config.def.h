@@ -106,36 +106,40 @@ unsigned int tabspaces = 8; /* must be > 0 */
 /****/
 static const char *colorname[] = {
 	/* 8 normal colors (regular0 - regular7) */
-	"#181818", /* 0: Black */
-	"#7a494d", /* 1: Red */
-	"#6e8b6b", /* 2: Green */
-	"#a79a62", /* 3: Yellow */
-	"#5b768c", /* 4: Blue */
-	"#8b6b8b", /* 5: Magenta */
-	"#5b8c8c", /* 6: Cyan */
-	"#999999", /* 7: White */
+	"#2e383c", /* 0: Black */
+	"#e67e80", /* 1: Red */
+	"#a7c080", /* 2: Green */
+	"#dbbc7f", /* 3: Yellow */
+	"#7fbbb3", /* 4: Blue */
+	"#d699b6", /* 5: Magenta */
+	"#83c092", /* 6: Cyan */
+	"#859289", /* 7: White */
 
 	/* 8 bright colors (bright0 - bright7) */
-	"#555555", /* 8: Bright Black */
-	"#a65b61", /* 9: Bright Red */
-	"#8cb887", /* 10: Bright Green */
-	"#c7b875", /* 11: Bright Yellow */
-	"#7394b0", /* 12: Bright Blue */
-	"#b087b0", /* 13: Bright Magenta */
-	"#73b0b0", /* 14: Bright Cyan */
-	"#ffffff", /* 15: Bright White */
+	"#7a8478", /* 8: Bright Black */
+	"#e67e80", /* 9: Bright Red */
+	"#a7c080", /* 10: Bright Green */
+	"#dbbc7f", /* 11: Bright Yellow */
+	"#7fbbb3", /* 12: Bright Blue */
+	"#d699b6", /* 13: Bright Magenta */
+	"#83c092", /* 14: Bright Cyan */
+	"#d3c6aa", /* 15: Bright White */
 
 	[255] = 0,
 
 	/* more colors can be added after 255 to use with DefaultXX */
-	"#cccccc", /* 256: foreground */
-	"#101010", /* 257: background */
+	"#d3c6aa", /* 256: foreground */
+	"#272e33", /* 257: background */
+	"#d3c6aa", /* 258: cursor */
+	"#272e33", /* 259: reverse cursor */
 };
 
-
-
-unsigned int defaultfg = 257;
-unsigned int defaultbg = 256;
+/*
+ * Default colors (colorname index)
+ * foreground, background, cursor, reverse cursor
+ */
+unsigned int defaultfg = 256;
+unsigned int defaultbg = 257;
 unsigned int defaultcs = 258;
 static unsigned int defaultrcs = 259;
 /****/

@@ -116,6 +116,20 @@ output * bg /home/harshitkumar/Pictures/minecraft.png fill
     bindsym $mod+Shift+9 move container to workspace number 9
     bindsym $mod+Shift+0 move container to workspace number 10
 
+workspace 1 output HDMI-A-1
+workspace 2 output HDMI-A-1
+workspace 8 output HDMI-A-1
+
+# Assign each app to its target workspace
+assign [app_id="foot"] workspace 1
+assign [app_id="librewolf"] workspace 2
+assign [app_id="org.keepassxc.KeePassXC"] workspace 8
+
+# Launch apps on Sway startup
+exec foot
+exec librewolf
+exec keepassxc
+
 # Layout stuff:
     exec_always pkill -x autotiling; exec ~/.local/bin/autotiling
     bindsym $mod+b splith
@@ -125,13 +139,6 @@ output * bg /home/harshitkumar/Pictures/minecraft.png fill
     bindsym $mod+s layout stacking
     bindsym $mod+w layout tabbed
     bindsym $mod+e layout toggle split
-
-    # Make the current focus fullscreen
-    #bindsym $mod+f fullscreen toggle; tiling toggle 
-    # Maximize window while keeping the top bar visible
-
-    # Toggle the current focus between tiling and floating mode
-    #bindsym $mod+Shift+space floating toggle
 
     # Swap focus between the tiling area and the floating area
     bindsym $mod+space focus mode_toggle
@@ -169,11 +176,6 @@ include '$(/usr/libexec/sway/layered-include "/usr/share/sway/config.d/*.conf" "
 # Format: client.focused <border> <bg> <text> <indicator> <child_border>
 #hide_edge_borders smart
 default_border pixel 1
-#for_window [title="^.*"] border none
-# client.focused          #010203 #00000000 #010203 #00000000 #010203
-# client.focused_inactive #00000000 #00000000 #ffffff #00000000 #00000000
-# client.unfocused        #00000000 #00000000 #ffffff #00000000 #00000000
-#
 client.focused          #000000 #000000 #ffffff #000000 #000000
 client.focused_inactive #000000 #000000 #ffffff #000000 #000000
 client.unfocused        #000000 #000000 #ffffff #000000 #000000
